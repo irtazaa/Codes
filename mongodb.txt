@@ -1,0 +1,185 @@
+Mongodb
+
+show dbs  
+- Use: Lists all databases in the MongoDB instance.
+
+use post  
+- Use: Switches the current database to post.
+
+db.posts.insertOne({title: "Post Title 1", body: "Body of post.", category: "News", likes: 1, tags: ["news", "events"], date: Date()});  
+- Use: Inserts a single document into the posts collection.
+
+db.posts.insertMany([{title: "Post Title 2", body: "Body of post.", category: "Event", likes: 2, tags: ["news", "events"], date: Date()}, {title: "Post Title 3", body: "Body of post.", category: "Technology", likes: 3, tags: ["news", "events"], date: Date()}, {title: "Post Title 4", body: "Body of post.", category: "Event", likes: 4, tags: ["news", "events"], date: Date()}]);  
+- Use: Inserts multiple documents into the posts collection.
+
+db.student.find()  
+- Use: Retrieves all documents from the student collection.
+
+db.student.findOne()  
+- Use: Retrieves the first document from the student collection.
+
+db.posts.find({category: "News"})  
+- Use: Finds all documents in the posts collection where the category is "News".
+
+db.posts.find({}, {_id: 0, title: 1, date: 1})  
+- Use: Finds all documents in the posts collection, but only returns the title and date fields (excluding _id).
+
+db.posts.find({category: 'Event'}, {_id: 0, title: 1, date: 1})
+- Use: This query searches the posts collection for all documents where the category field is 'Event'. It then projects only the title and date fields, while excluding the _id field from the results.
+
+db.posts.updateOne({title: "Post Title 1"}, { $set: { likes: 2 } })  
+- Use: Updates the likes field to 2 for the document with the title "Post Title 1" in the posts collection.
+
+db.posts.updateMany({ category: "Event" },{ $set: { featured: true } })
+- use : Filter: { category: "Event" } match all posts with category "Event".Update: { $set: { featured: true } } add or update a featured field to true.
+
+db.posts.deleteOne({title: "Post Title 5"})  
+- Use: Deletes the document with the title "Post Title 5" from the posts collection.
+
+db.posts.deleteMany({category: "Technology"})  
+- Use: Deletes all documents from the posts collection where the category is "Technology".
+
+Comparison Operators
+
+$eq  
+- Use: Checks if the value is equal to a specified value.  
+  db.posts.find({ likes: { $eq: 2 } })
+
+$ne  
+- Use: Checks if the value is not equal to a specified value.  
+  db.posts.find({ category: { $ne: "Technology" } })
+
+$gt  
+- Use: Checks if the value is greater than a specified value.  
+  db.posts.find({ likes: { $gt: 3 } })
+
+$gte  
+- Use: Checks if the value is greater than or equal to a specified value.  
+  db.posts.find({ likes: { $gte: 2 } })
+
+$lt  
+- Use: Checks if the value is less than a specified value.  
+  db.posts.find({ likes: { $lt: 5 } })
+
+$lte  
+- Use: Checks if the value is less than or equal to a specified value.  
+  db.posts.find({ likes: { $lte: 4 } })
+
+$in  
+- Use: Checks if the value is within a specified array.  
+  db.posts.find({ category: { $in: ["News", "Event"] } })
+
+Logical Operators
+
+$and  
+- Use: Matches documents that satisfy both conditions.  
+  db.posts.find({ $and: [{ category: "Event" }, { likes: { $gt: 2 } }] })
+
+$or  
+- Use: Matches documents that satisfy either condition.  
+  db.posts.find({ $or: [{ category: "News" }, { likes: { $gte: 4 } }] })
+
+$nor  
+- Use: Matches documents that do not satisfy any of the given conditions.  
+  db.posts.find({ $nor: [{ category: "Technology" }, { likes: { $lte: 1 } }] })
+
+$not  
+- Use: Matches documents that do not satisfy the query.  
+  db.posts.find({ likes: { $not: { $gt: 3 } } })
+
+Evaluation Operators
+
+$regex  
+- Use: Performs a regular expression search.  
+  db.posts.find({ title: { $regex: /star/i } })  
+  Finds posts where the title contains the word "star" (case-insensitive).
+
+$text  
+- Use: Performs a text search using a text index.  
+  db.posts.find({ $text: { $search: "news" } })  
+  Finds posts that contain the word "news" using a text index.
+
+$where  
+- Use: Uses a JavaScript expression to match documents.  
+  db.posts.find({ $where: "this.likes > 2 && this.category === 'Event'" })  
+  Finds posts where the likes are greater than 2 and the category is "Event".
+
+Fields Operators
+
+$currentDate  
+- Use: Sets the field value to the current date.  
+  db.posts.updateOne({ title: "Post Title 1" }, { $currentDate: { lastUpdated: true } })
+
+$inc  
+- Use: Increments the value of a field.  
+  db.posts.updateOne({ title: "Post Title 2" }, { $inc: { likes: 1 } })
+
+$rename  
+- Use: Renames a field in the document.  
+  db.posts.updateOne({ title: "Post Title 3" }, { $rename: { "category": "postCategory" } })
+
+$set  
+- Use: Sets the value of a field.  
+  db.posts.updateOne({ title: "Post Title 4" }, { $set: { tags: ["tech", "updates"] } })
+
+$unset  
+- Use: Removes a field from the document.  
+  db.posts.updateOne({ title: "Post Title 5" }, { $unset: { date: "" } })
+
+Array Operators
+
+$addToSet  
+- Use: Adds distinct elements to an array.  
+  db.posts.updateOne({ title: "Post Title 1" }, { $addToSet: { tags: "tech" } })
+
+$pop  
+- Use: Removes the first or last element from an array.  
+  db.posts.updateOne({ title: "Post Title 1" }, { $pop: { tags: 1 } })
+
+$pull  
+- Use: Removes elements from an array that match the specified query.  
+  db.posts.updateOne({ title: "Post Title 1" }, { $pull: { tags: "events" } })
+
+$push  
+- Use: Adds an element to an array.  
+  db.posts.updateOne({ title: "Post Title 1" }, { $push: { tags: "update" } })
+
+Aggregation Examples
+
+db.listingsAndReviews.aggregate([ { $group : { _id : "$property_type" } } ])  
+- Use: Groups documents by the property_type field.
+
+db.movies.aggregate([ { $limit: 1 } ])  
+- Use: Limits the result to 1 document.
+
+db.restaurants.aggregate([{$project:{name:1,cuisine:1,address:1}},{$limit:5}])  
+- Use: Projects only the name, cuisine, and address fields and limits the result to 5 documents.
+
+db.listingsAndReviews.aggregate([{$sort:{"accommodates":-1}},{$project:{name:1,accommodates:1}},{$limit:5}])  
+- Use: Sorts documents by the accommodates field in descending order, projects the name and accommodates fields, and limits the result to 5 documents.
+
+db.listingsAndReviews.aggregate([{$match:{property_type:"House"}},{$limit:2},{$project:{name:1,bedrooms:1,price:1}}])  
+- Use: Filters documents by property_type: "House", limits the result to 2, and projects name, bedrooms, and price.
+
+db.restaurants.aggregate([{$addFields:{avgGrade:{$avg:"$grades.score"}}},{$project:{name:1,avgGrade:1}},{$limit:5}])  
+- Use: Adds a field avgGrade calculating the average of the grades.score array, projects name and avgGrade, and limits the result to 5.
+
+db.restaurants.aggregate([{$match:{cuisine:"Chinese"}},{$count:"totalChinese"}])  
+- Use: Matches documents with cuisine: "Chinese" and counts the total number of such documents.
+
+db.comments.aggregate([{$lookup:{from:"movies",localField:"movie_id",foreignField:"_id",as:"movie_details"}},{$limit:1}])  
+- Use: Performs a $lookup to join the comments collection with the movies collection and limits the result to 1 document.
+
+db.listingsAndReviews.aggregate([{$group:{_id:"$property_type",properties:{$push:{name:"$name",accommodates:"$accommodates",price:"$price"}}}},{$out:"properties_by_type"}])  
+- Use: Groups documents by property_type, pushes specific fields into an array, and stores the result in a new collection properties_by_type.
+
+db.movies.aggregate([{$search:{index:"default",text:{query:"star wars",path:"title"}}},{$project:{title:1,year:1}}])  
+- Use: Performs a full-text search for the query "star wars" in the title field, and projects title and year.
+
+
+
+
+
+
+
+
