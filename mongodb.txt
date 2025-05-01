@@ -118,9 +118,8 @@ $rename
 - Use: Renames a field in the document.  
   db.posts.updateOne({ title: "Post Title 3" }, { $rename: { "category": "postCategory" } })
 
-$rename  
 - Use: Renames ALL field in the document.
-db.posts.updateMany({ "category": { $exists: true } }, { $rename: { "category": "postCategory" } });
+  db.posts.updateMany({ "category": { $exists: true } }, { $rename: { "category": "postCategory" } });
 
 $set  
 - Use: Sets the value of a field.  
