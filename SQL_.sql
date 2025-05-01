@@ -43,7 +43,7 @@ UPDATE Customers SET ContactName = 'Alfred Schmidt', City = 'Frankfurt' WHERE Cu
 -- Delete the customer named 'Alfreds Futterkiste'
 DELETE FROM Customers WHERE CustomerName = 'Alfreds Futterkiste';
 
--- Select the top 3 customers (SQL Server syntax)
+-- Select the top 3 customers (SQL Server syntax only)
 SELECT TOP 3 * FROM Customers;
 
 -- Fetch the first 3 rows from the Customers table (standard SQL)
@@ -178,6 +178,12 @@ SELECT ProductName, UnitPrice * (UnitsInStock + ISNULL(UnitsOnOrder, 0)) FROM Pr
 -- RIGHT JOIN returns all from right table, matching from left
 -- FULL OUTER JOIN returns all records with match in either table
 
+SELECT * FROM table1 NATURAL JOIN table2;( Used by Psql & Mysql Only)
+
+
+SELECT testproduct_id, product_name, category_name FROM testproduct CROSS JOIN categories;
+-- Retrieve all possible combinations of products and categories (Cartesian product)
+
 -- Join products with categories to get category names
 SELECT ProductID, ProductName, CategoryName FROM Products INNER JOIN Categories ON Products.CategoryID = Categories.CategoryID;
 
@@ -205,15 +211,6 @@ SELECT column_name(s) FROM table1 UNION ALL SELECT column_name(s) FROM table2;
 -- Get substring from string: from position 1, 3 characters
 SUBSTR(string, start_position, length) -- e.g., select substr(name,1,3) from student;
 
--- Format current date (Oracle-style)
-SELECT TO_CHAR(SYSDATE, 'YYYY-MM-DD') AS formatted_date FROM dual; -- Output: '2025-04-18'
-
--- Format with month name
-SELECT TO_CHAR(SYSDATE, 'YYYY-MONTH-DD') AS formatted_date FROM dual; -- Output: '2025-APRIL-18'
-
--- Extract part of date
-SELECT TO_CHAR(SYSDATE, 'DAY or month or year ') AS formatted_date FROM dual;
-
 -- Not equal to
 <> -- IS NOT EQUAL in SQL
 
@@ -221,18 +218,38 @@ SELECT TO_CHAR(SYSDATE, 'DAY or month or year ') AS formatted_date FROM dual;
 SELECT product_name, ROUND(price, 2) AS rounded_price FROM products;
 
 -- Ceil function returns the next highest integer
-SELECT product_name, price, CEIL(price) AS price_ceiled FROM products;
+SELECT product_name, price, CEILING(price) AS price_ceiled FROM products;
 
--- Get the length (number of characters) of the values in the 'name' column from the 'student' table
+-- Get the length (number of characters) of the values in the 'name' column from the 'student' table (Psql & Mysql Only)
 SELECT length(name) FROM student;
 
--- Calculate the number of months between two dates (Oracle syntax; note: fix the typo in the first argument)
-SELECT MONTHS_BETWEEN(DATE '2025-04-18', DATE '2024-01-01') AS months_difference FROM dual;
--- Explanation: Returns the number of months (including fractional months) between Jan 1, 2024 and Apr 18, 2025
+-- Get the length (number of characters) of the values in the 'name' column from the 'student' table (Sql Ony)
+SELECT len(name) FROM student;
 
--- Truncate the number 2.9 to its integer part (drops the decimal without rounding)
-SELECT trunc(2.9) FROM dual;
--- Explanation: Returns 2 because `TRUNC` removes the decimal portion without rounding
+-- Using CURRENT_TIMESTAMP
+
+SELECT CURRENT_TIMESTAMP;  (Psql)
+
+SELECT NOW(); (MySql)
+
+SELECT GETDATE();  (Sql)
+
+-- Using Current date
+
+SELECT CURRENT_DATE;  (Psql)
+
+select CURDATE(); (MySql)
+
+select CONVERT(date, GETDATE()); (Sql)
+
+SELECT DATEDIFF(MONTH, '2024-01-01', '2025-04-18') AS months_difference; (Sql)
+
+SELECT PERIOD_DIFF(DATE_FORMAT('2025-04-18', '%Y%m'), DATE_FORMAT('2024-01-01', '%Y%m')) AS months_difference;
+
+SELECT FLOOR(2.9) FROM table; (Sql)
+-- Explanation: Returns 2 because `FLOOR` removes the decimal portion without rounding 
+
+SELECT TRUNCATE(2.9, 0); (Mysql)
 
 -- Check if supplier sells a product with a specific price
 SELECT SupplierName 
@@ -280,9 +297,11 @@ FROM Products;
 SELECT ProductName, UnitPrice * (UnitsInStock + IFNULL(UnitsOnOrder, 0)) AS stock_value 
 FROM Products;
 
-SELECT OrderID, Quantity,
-CASE WHEN Quantity > 30 THEN 'The quantity is greater than 30'
-WHEN Quantity = 30 THEN 'The quantity is 30'
-ELSE 'The quantity is under 30'
-END AS QuantityText
-FROM OrderDetails;
+SELECT  product_id, product_name, price,
+    CASE 
+        WHEN price < 50 THEN 'Low'
+        WHEN price BETWEEN 50 AND 150 THEN 'Medium'
+        WHEN price > 150 THEN 'High'
+        ELSE 'Unknown'
+    END AS price_category
+FROM products;

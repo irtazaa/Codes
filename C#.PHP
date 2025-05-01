@@ -302,8 +302,6 @@ namespace For_each_loop
     }
 }
 
-
-
 namespace For_loop
 {
     class Program
@@ -318,6 +316,276 @@ namespace For_loop
         }
     }
 }
+
+namespace Exponent_Function
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine(GetPow(5,6));
+            Console.ReadKey();
+        }
+
+
+        static int GetPow(int baseNum, int powNum)
+        {
+            int result = 1;
+            for (int i = 0; i < powNum; i++)
+            {
+                result = result * baseNum;
+            }
+            return result;
+        }
+
+    }
+}
+
+namespace _2D_Array
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+
+            // int [][] numberGrid = new int[2][3];
+            int[,] array = { { 1, 2 },
+                             { 3, 5 },
+                             { 9, 7 } }; 
+                     
+            Console.WriteLine(array[0,0]);
+            Console.WriteLine(array[0,1]);
+            Console.WriteLine(array[1,1]);
+
+            Console.ReadLine();
+
+        }
+    }
+}
+
+namespace Comments
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+
+            /*
+            multi
+            line
+            comment
+            */
+
+            // single
+            // line
+            // comment
+            Console.ReadKey();
+        }
+    }
+}
+
+namespace Try__Catch
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            try
+            {
+                int division = 10 / Convert.ToInt32(Console.ReadLine());
+            }
+          
+            catch (Exception e)
+            {
+                Console.WriteLine(e);
+                Console.ReadKey();
+            }
+
+
+            try
+            {
+                Product p2 = new Product();
+                p2.Id = 1;
+                p2.Name = "Laptop";
+                p2.Quantity = -10;
+                Console.WriteLine(p2.Quantity);
+            }
+            catch (InvalidStockException ex)
+            {
+
+                Console.WriteLine(ex.Message);
+            }
+
+
+
+            Console.ReadLine();
+
+        }
+    }
+}
+
+namespace Class
+{
+      
+    
+        class Box
+        {
+            public double length;   // Length of a box
+            public double breadth;  // Breadth of a box
+            public double height;   // Height of a box
+        }
+        class Boxtester
+        {
+            static void Main(string[] args)
+            {
+                Box Box1 = new Box();   // Declare Box1 of type Box
+                Box Box2 = new Box();   // Declare Box2 of type Box
+                double volume = 0.0;    // Store the volume of a box here
+
+                // box 1 specification
+                Box1.height = 5.0;
+                Box1.length = 6.0;
+                Box1.breadth = 7.0;
+
+                // box 2 specification
+                Box2.height = 10.0;
+                Box2.length = 12.0;
+                Box2.breadth = 13.0;
+
+                // volume of box 1
+                volume = Box1.height * Box1.length * Box1.breadth;
+                Console.WriteLine("Volume of Box1 : {0}", volume);
+
+                // volume of box 2
+                volume = Box2.height * Box2.length * Box2.breadth;
+                Console.WriteLine("Volume of Box2 : {0}", volume);
+                Console.ReadKey();
+            }
+        }
+    
+}
+
+namespace Constructor
+{
+    class Program
+    {
+
+        public class Book
+        {
+            public String title;
+            public String author;
+
+            public Book(String title, String author)
+            {
+                this.title = title;
+                this.author = author;
+            }
+        
+
+       
+            public static void Main(string[] args)
+            {
+                Book book1 = new Book("Harry Potter", "JK Rowling");
+                Console.WriteLine(book1.title);
+
+                Book book2 = new Book("Lord of the Rings", "JRR Tolkien");
+                Console.WriteLine(book2.title);
+                Console.ReadLine();
+            }
+        }
+
+    }
+}
+
+namespace Getter_Setters
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+        }
+    }
+
+
+    public class Movie
+    {
+        private String title;
+        private String rating;
+
+        public Movie(String title, String rating)
+        {
+            this.title = title;
+            this.setRating(rating);
+        }
+
+        public String getRating()
+        {
+            return this.rating;
+        }
+        public void setRating(String rating)
+        {
+            if (rating == "G" || rating == "PG" || rating == "PG-13" || rating == "R" || rating == "NR")
+            {
+                this.rating = rating;
+            }
+            else
+            {
+                this.rating = "NR";
+            }
+        }
+    }
+}
+
+namespace Inheritance
+{
+
+    class Shape
+    {
+        public void setWidth(int w)
+        {
+            width = w;
+        }
+        public void setHeight(int h)
+        {
+            height = h;
+        }
+        protected int width;
+        protected int height;
+    }
+
+    // Derived class
+    class Rectangle : Shape
+    {
+        public int getArea()
+        {
+            return (width * height);
+        }
+    }
+    class RectangleTester
+     {
+        static void Main(string[] args)
+        {
+            Rectangle Rect = new Rectangle();
+
+            Rect.setWidth(5);
+            Rect.setHeight(7);
+
+            // Print the area of the object.
+            Console.WriteLine("Total area: {0}", Rect.getArea());
+            Console.ReadKey();
+        }
+     }  
+
+}
+
+
+
+
+
+
+
+
+
 
 
 
@@ -419,9 +687,6 @@ namespace Integer
 }
 
 
-
-
-
 namespace Character_literals
 {
     class Program
@@ -517,30 +782,6 @@ namespace Var_vs_Dynamic_keyword
 }
 
 
-namespace Comments
-{
-    class Program
-    {
-        static void Main(string[] args)
-        {
-
-            /*
-            multi
-            line
-            comment
-            */
-
-            // single
-            // line
-            // comment
-            Console.ReadKey();
-        }
-    }
-}
-
-
-
-
 namespace Casting_and_Converting
 {
     class Program
@@ -559,8 +800,6 @@ namespace Casting_and_Converting
         }
     }
 }
-
-
 
 namespace Placeholder
 {
@@ -621,42 +860,6 @@ namespace Conversion_to_String
 }
 
 
-
-
-
-
-
-
-
-namespace Exponent_Function
-{
-    class Program
-    {
-        static void Main(string[] args)
-        {
-            Console.WriteLine(GetPow(5,6));
-            Console.ReadKey();
-        }
-
-
-        static int GetPow(int baseNum, int powNum)
-        {
-            int result = 1;
-            for (int i = 0; i < powNum; i++)
-            {
-                result = result * baseNum;
-            }
-            return result;
-        }
-
-    }
-}
-
-
-
-
-
-
 namespace Implicit_Type_Conversion
 {
     class Program
@@ -674,76 +877,6 @@ namespace Implicit_Type_Conversion
         }
     }
 }
-
-
-
-
-
-
-namespace _2D_Array
-{
-    class Program
-    {
-        static void Main(string[] args)
-        {
-
-            // int [][] numberGrid = new int[2][3];
-            int[,] array = { { 1, 2 },
-                             { 3, 5 },
-                             { 9, 7 } }; 
-                     
-            Console.WriteLine(array[0,0]);
-            Console.WriteLine(array[0,1]);
-            Console.WriteLine(array[1,1]);
-
-            Console.ReadLine();
-
-        }
-    }
-}
-
-
-
-namespace Try__Catch
-{
-    class Program
-    {
-        static void Main(string[] args)
-        {
-            try
-            {
-                int division = 10 / Convert.ToInt32(Console.ReadLine());
-            }
-          
-            catch (Exception e)
-            {
-                Console.WriteLine(e);
-                Console.ReadKey();
-            }
-
-
-            try
-            {
-                Product p2 = new Product();
-                p2.Id = 1;
-                p2.Name = "Laptop";
-                p2.Quantity = -10;
-                Console.WriteLine(p2.Quantity);
-            }
-            catch (InvalidStockException ex)
-            {
-
-                Console.WriteLine(ex.Message);
-            }
-
-
-
-            Console.ReadLine();
-
-        }
-    }
-}
-
 
 
 namespace Nullables
@@ -770,45 +903,6 @@ namespace Nullables
     }
 }
 
-
-
-
-
-
-
-
-namespace Arithmetical_Operators
-{
-    class Program
-    {
-        static void Main(string[] args)
-        {
-            int squarePerimeter = 17;
-            double squareSide = squarePerimeter / 4.0;
-            double squareArea = squareSide * squareSide;
-            Console.WriteLine(squareSide); 
-            Console.WriteLine(squareArea); 
-            int a = 5;
-            int b = 4;
-            Console.WriteLine(a + b); 
-            Console.WriteLine(a + (b++)); 
-            Console.WriteLine(a + b); 
-            Console.WriteLine(a + (++b)); 
-            Console.WriteLine(a + b); 
-            Console.WriteLine(14 / a); 
-            Console.WriteLine(14 % a); 
-            int one = 1;
-            int zero = 0;
-            
-            double dMinusOne = -1.0;
-            double dZero = 0.0;;
-            Console.WriteLine(dMinusOne / zero); 
-            Console.WriteLine(one / dZero);
-
-            Console.ReadLine();
-        }
-    }
-}
 
 
 namespace Time_and__Date
@@ -860,8 +954,6 @@ namespace Operator_for_Concatenation_of_Strings
     }
 }
 
-
-
 namespace Ternary_Operator
 {
     class Program
@@ -884,13 +976,6 @@ namespace Ternary_Operator
         }
     }
 }
-
-
-
-
-
-
-
 
 
 
