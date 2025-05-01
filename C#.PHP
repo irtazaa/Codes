@@ -27,32 +27,6 @@ C++ uses cout << "text";
 C# uses Console.WriteLine("text");
 
 
-
-namespace Var_vs_Dynamic_keyword
-{
-    class Program
-    {
-        static void Main(string[] args)
-        {
-
-            var age = 19;
-            Console.WriteLine(age.GetType());
-            //age = "wrong"; 
-
-            dynamic a = 10;
-            Console.WriteLine(a.GetType());
-
-            a = "ali";
-            Console.WriteLine(a.GetType());
-
-            Console.ReadKey();
-
-        }
-    }
-}
-
-
-
 namespace Variables
 {
     class Program
@@ -101,27 +75,162 @@ namespace Variables
     }
 }
 
-
-namespace Comments
+namespace Strings
 {
     class Program
     {
         static void Main(string[] args)
         {
 
-            /*
-            multi
-            line
-            comment
-            */
+            string greeting = "Hello";
+        
+            Console.WriteLine(greeting.Length);
+            Console.WriteLine(greeting[0]);
+            Console.WriteLine(greeting.IndexOf("llo"));
+            Console.WriteLine(greeting.IndexOf("z"));
+            Console.WriteLine(greeting.Substring(2));
+            Console.WriteLine(greeting.Substring(1));
+            Console.ReadLine();
 
-            // single
-            // line
-            // comment
+        }
+    }
+}
+
+namespace Numbers
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+
+            Console.WriteLine(2 * 3);      // Basic Arithmetic: +, -, /, *
+            Console.WriteLine(10 % 3);      // Modulus Op. : returns remainder of 10/3
+            Console.WriteLine(1 + 2 * 3);   // order of operations
+            Console.WriteLine(10 / 3.0);      // int's and doubles
+
+
+            int num = 10;
+            num += 100; // +=, -=, /=, *=
+            Console.WriteLine(num);
+
+            num++;
+            Console.WriteLine(num);
+
+            Console.WriteLine(Math.Pow(2, 3));
+            Console.WriteLine(Math.Sqrt(144));
+            Console.WriteLine(Math.Round(2.7));
+            Console.ReadKey();
+
+        }
+    }
+}
+
+namespace Gettinginputformuser
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+
+            Console.Write("Enter username: ");
+            string username = Console.ReadLine();
+            Console.WriteLine($"Hello {username}");
+            Console.ReadLine();
+
+        }
+    }
+}
+
+namespace Array
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+
+            //int [] luckyNumbers = new int[10];
+            int[] luckyNumbers = { 4, 8, 15, 16, 23, 42 };
+            //         indexes:    0  1  2   3   4   5
+
+            luckyNumbers[0] = 90;
+            Console.WriteLine(luckyNumbers[0]);
+            Console.WriteLine(luckyNumbers[1]);
+            Console.WriteLine(luckyNumbers.Length);
+            Console.ReadLine();
+
+        }
+    }
+}
+
+namespace Functions_Methods
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("Enter first integer");
+            int a =Convert.ToInt16( Console.ReadLine() );
+            Console.WriteLine("Enter Second integer");
+            int b = Convert.ToInt16(Console.ReadLine());
+            int sum = AddNumbers (a , b);
+            Console.WriteLine( sum +"is the sum of entered numbers");
+            Console.ReadLine();
+        }
+
+        public static int AddNumbers(int num1, int num2)
+        {
+            return num1 + num2;
+        }
+
+    }
+}
+
+
+namespace Float
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            float floatPI = 3.14f;
+            Console.WriteLine(floatPI); 
+            double doublePI = 3.14;
+            Console.WriteLine(doublePI); 
+            double nan = Double.NaN;
+            Console.WriteLine(nan); 
+            double infinity = Double.PositiveInfinity;
+            Console.WriteLine(infinity);
+            double infinite = Double.NegativeInfinity;
+            Console.WriteLine(infinite);
             Console.ReadKey();
         }
     }
 }
+
+
+namespace Integer
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            byte centuries = 20;
+            ushort years = 2000;
+            uint days = 730480;
+            ulong hours = 17531520;
+            
+            Console.WriteLine(centuries + " centuries are " + years +
+            " years, or " + days + " days, or " + hours + " hours.");
+
+            Console.ReadKey();
+
+
+        }
+    }
+}
+
+
+
 
 
 namespace Character_literals
@@ -174,6 +283,73 @@ namespace Bool_data_type
         }
     }
 }
+
+namespace Data_type_Capacity
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("byte Min Value : " + byte.MinValue);
+            Console.WriteLine("byte Max Value : " + byte.MaxValue);
+            Console.WriteLine("Short Min Value " + short.MinValue);
+            Console.WriteLine("Short Max Value : " + short.MaxValue);
+            Console.WriteLine("Integer Min Value : " + int.MinValue);
+            Console.WriteLine("Integer Max Value : " + int.MaxValue);
+            Console.WriteLine("Long Min Value : " + long.MinValue);
+            Console.WriteLine("Long Max Value : " + long.MaxValue);
+
+            Console.ReadLine();
+        }
+    }
+}
+
+namespace Var_vs_Dynamic_keyword
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+
+            var age = 19;
+            Console.WriteLine(age.GetType());
+            //age = "wrong"; 
+
+            dynamic a = 10;
+            Console.WriteLine(a.GetType());
+
+            a = "ali";
+            Console.WriteLine(a.GetType());
+
+            Console.ReadKey();
+
+        }
+    }
+}
+
+
+namespace Comments
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+
+            /*
+            multi
+            line
+            comment
+            */
+
+            // single
+            // line
+            // comment
+            Console.ReadKey();
+        }
+    }
+}
+
+
 
 
 namespace Casting_and_Converting
@@ -258,25 +434,7 @@ namespace Conversion_to_String
 
 
 
-namespace Data_type_Capacity
-{
-    class Program
-    {
-        static void Main(string[] args)
-        {
-            Console.WriteLine("byte Min Value : " + byte.MinValue);
-            Console.WriteLine("byte Max Value : " + byte.MaxValue);
-            Console.WriteLine("Short Min Value " + short.MinValue);
-            Console.WriteLine("Short Max Value : " + short.MaxValue);
-            Console.WriteLine("Integer Min Value : " + int.MinValue);
-            Console.WriteLine("Integer Max Value : " + int.MaxValue);
-            Console.WriteLine("Long Min Value : " + long.MinValue);
-            Console.WriteLine("Long Max Value : " + long.MaxValue);
 
-            Console.ReadLine();
-        }
-    }
-}
 
 
 
@@ -308,94 +466,28 @@ namespace Exponent_Function
 
 
 
-namespace Float
+
+
+namespace Implicit_Type_Conversion
 {
     class Program
     {
         static void Main(string[] args)
         {
-            float floatPI = 3.14f;
-            Console.WriteLine(floatPI); 
-            double doublePI = 3.14;
-            Console.WriteLine(doublePI); 
-            double nan = Double.NaN;
-            Console.WriteLine(nan); 
-            double infinity = Double.PositiveInfinity;
-            Console.WriteLine(infinity);
-            double infinite = Double.NegativeInfinity;
-            Console.WriteLine(infinite);
-            Console.ReadKey();
-        }
-    }
-}
-
-
-namespace Integer
-{
-    class Program
-    {
-        static void Main(string[] args)
-        {
-            byte centuries = 20;
-            ushort years = 2000;
-            uint days = 730480;
-            ulong hours = 17531520;
-            
-            Console.WriteLine(centuries + " centuries are " + years +
-            " years, or " + days + " days, or " + hours + " hours.");
+            int myInt = 5;
+            Console.WriteLine(myInt); 
+            long myLong = myInt;
+            Console.WriteLine(myLong);
+            Console.WriteLine(myLong + myInt);
 
             Console.ReadKey();
 
-
         }
     }
 }
 
 
 
-namespace Strings
-{
-    class Program
-    {
-        static void Main(string[] args)
-        {
-
-            string greeting = "Hello";
-        
-            Console.WriteLine(greeting.Length);
-            Console.WriteLine(greeting[0]);
-            Console.WriteLine(greeting.IndexOf("llo"));
-            Console.WriteLine(greeting.IndexOf("z"));
-            Console.WriteLine(greeting.Substring(2));
-            Console.WriteLine(greeting.Substring(1));
-            Console.ReadLine();
-
-        }
-    }
-}
-
-
-
-namespace Array
-{
-    class Program
-    {
-        static void Main(string[] args)
-        {
-
-            //int [] luckyNumbers = new int[10];
-            int[] luckyNumbers = { 4, 8, 15, 16, 23, 42 };
-            //         indexes:    0  1  2   3   4   5
-
-            luckyNumbers[0] = 90;
-            Console.WriteLine(luckyNumbers[0]);
-            Console.WriteLine(luckyNumbers[1]);
-            Console.WriteLine(luckyNumbers.Length);
-            Console.ReadLine();
-
-        }
-    }
-}
 
 
 
@@ -492,34 +584,7 @@ namespace Nullables
 
 
 
-namespace Numbers
-{
-    class Program
-    {
-        static void Main(string[] args)
-        {
 
-            Console.WriteLine(2 * 3);      // Basic Arithmetic: +, -, /, *
-            Console.WriteLine(10 % 3);      // Modulus Op. : returns remainder of 10/3
-            Console.WriteLine(1 + 2 * 3);   // order of operations
-            Console.WriteLine(10 / 3.0);      // int's and doubles
-
-
-            int num = 10;
-            num += 100; // +=, -=, /=, *=
-            Console.WriteLine(num);
-
-            num++;
-            Console.WriteLine(num);
-
-            Console.WriteLine(Math.Pow(2, 3));
-            Console.WriteLine(Math.Sqrt(144));
-            Console.WriteLine(Math.Round(2.7));
-            Console.ReadKey();
-
-        }
-    }
-}
 
 
 
@@ -712,23 +777,6 @@ namespace For_loop
 
 
 
-namespace Implicit_Type_Conversion
-{
-    class Program
-    {
-        static void Main(string[] args)
-        {
-            int myInt = 5;
-            Console.WriteLine(myInt); 
-            long myLong = myInt;
-            Console.WriteLine(myLong);
-            Console.WriteLine(myLong + myInt);
-
-            Console.ReadKey();
-
-        }
-    }
-}
 
 
 

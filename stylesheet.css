@@ -1,0 +1,299 @@
+/* <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> */
+
+/* # FOR ID 
+
+. FOR CLASS */
+
+
+
+p.center { /* In this example all HTML elements with class="center" will be red and center-aligned: */
+  text-align: center;
+  color: red;
+}
+
+/* Inline Css
+<h1 style="color:blue;text-align:center;">This is a heading</h1>
+<p style="color:red;">This is a paragraph.</p> 
+
+<link rel="stylesheet" type="text/css" href="mystyle.css"> External 
+
+<style>
+h1 {
+  color: orange; Internal
+}
+</style>
+
+*/
+
+
+p {
+    color: red;  /* Set text color to red */
+    border:2px solid DodgerBlue;
+    background-color:Tomato;
+    border-radius: 5px;
+  }
+
+  body {
+    background-image: url("img_tree.png");
+    background-repeat: no-repeat; /*  repeat-x &  repeat-y */
+    background-position: right top;
+    margin-right: 200px;
+    background-color: green;
+    opacity: 0.3;
+    background-attachment: scroll;
+    background-attachment: fixed;
+
+  }
+
+
+  p {
+    border-top-style: dotted;
+    border-right-style: solid;
+    border-bottom-style: dotted;
+    border-left-style: solid;
+  }
+
+  /* dotted -        Defines a dotted border
+  dashed -           Defines a dashed border
+  solid -            Defines a solid border
+  double -           Defines a double border
+  groove -           Defines a 3D grooved border. The effect depends on the border-color value
+  ridge -            Defines a 3D ridged border. The effect depends on the border-color value
+  inset -            Defines a 3D inset border. The effect depends on the border-color value
+  outset -           Defines a 3D outset border. The effect depends on the border-color value
+  none -             Defines no border
+  hidden -           Defines a hidden border */
+
+
+  p.dashed {border-style: dashed;}
+
+
+  p {
+    margin-top: 100px;   /*CSS margin properties are used to create space around elements, outside of any defined borders */
+    margin-bottom: 100px;
+    margin-right: 150px;
+    margin-left: 80px;
+
+    /* top | right | bottom | left */
+    margin: 2px 1em 0 auto;
+
+  }
+
+
+  div {
+    padding: 25px 50px 75px 100px;  /*The CSS padding properties are used to generate space around an element's content, inside of any defined borders.*/
+  }
+
+
+  /* The height and width properties may have the following values
+
+    auto -          This is default. The browser calculates the height and width
+    length -        Defines the height/width in px, cm , %  etc.
+    % -             Defines the height/width in percent of the containing block
+    initial -       Sets the height/width to its default value
+    inherit -       The height/width will be inherited from its parent value 
+    max-width       property is used to set the maximum width of an element */
+
+
+    p.ex3 {outline: 5px solid yellow;}   /*An outline is a line drawn outside the element's border */
+
+    p {
+        margin: 30px;
+        border: 1px solid black;
+        outline: 1px solid red;
+        outline-offset: 15px;   /* outline-offset property adds space between an outline and the edge/border of an element */
+      }
+
+      h3 {
+
+        text-align: right;
+        color: green;
+
+        text-decoration: overline;
+        text-decoration: line-through;
+        text-decoration: underline;
+        text-decoration: overline underline;
+
+        text-transform: uppercase;
+        text-transform: lowercase;
+        text-transform: capitalize;
+
+        letter-spacing: 5px;
+        text-indent: 50px; /* Space in start */
+        line-height: 0.8;
+        word-spacing: 10px;
+
+        text-shadow: 2px 2px 2px red;
+
+        font-family: "Times New Roman";
+        font-style: normal;
+        font-style: italic;
+        font-size: 30px;
+
+        font-weight: normal;
+        font-weight: bold;
+        font-weight: lighter;
+        font-weight: 900;
+
+        font-variant: normal;
+        font-variant: small-caps;
+
+      }
+
+        p { font: bold italic large serif } /* Set the font weight to bold, the font-style to italic, the font size to large, and the font family to serif. */
+
+        /* <i class="fas fa-cloud"></i> */
+
+        /* unvisited link */
+        a:link {
+          color: red;
+        }
+
+        /* visited link */
+        a:visited {
+          color: green;
+        }
+
+        /* mouse over link */
+        a:hover {
+          color: hotpink;
+        }
+
+        /* selected link */
+        a:active {
+          color: blue;
+        }
+
+
+
+        ul.a {
+          list-style-type: circle;
+        }
+        
+        ul.b {
+          list-style-type: square;
+        }
+        
+        ol.c {
+          list-style-type: upper-roman;
+        }
+        
+        ol.d {
+          list-style-type: lower-alpha;
+        }
+
+        ul.a {
+          list-style-position: outside;
+          list-style-position: inside;
+        }
+
+
+        table, td, th {
+          border: 1px solid;
+        }
+        
+        table {
+          width: 100%;
+          border-collapse:collapse ;
+        }
+
+        table {
+          width: 100%;
+        }
+        
+        th {
+          height: 70px;
+        }
+
+        td {
+          height: 50px;
+          vertical-align: bottom;
+          text-align: center;
+        }
+
+        th, td {
+          border-bottom: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {background-color: #f2f2f2;}
+
+        a {
+          display: block;
+          display: inline;
+        }
+
+
+
+        div.ex2 {
+          max-width: 500px;
+          margin: auto;      /* center object */
+          border: 3px solid #73AD21;
+        }
+
+        /* The position property specifies the type of positioning method used for an element (static, relative, fixed, absolute or sticky). */
+
+        div.static {
+          position: static;
+          border: 3px solid #73AD21;
+        }
+
+        img {
+          z-index: -1;    /*  z-index property specifies the stack order of an element (which element should be placed in front of, or behind, the others). */
+        }
+
+
+        /* The overflow property has the following values:
+
+        visible -     Default. The overflow is not clipped. The content renders outside the element's box
+        hidden -      The overflow is clipped, and the rest of the content will be invisible
+        scroll -      The overflow is clipped, and a scrollbar is added to see the rest of the content
+        auto -        Similar to scroll, but it adds scrollbars only when necessary */
+
+        div {
+          overflow-x: hidden; /* Hide horizontal scrollbar */
+          overflow-y: scroll; /* Add vertical scrollbar */
+        }
+
+        /* overflow-x specifies what to do with the left/right edges of the content.
+        overflow-y specifies what to do with the top/bottom edges of the content. */
+
+
+        /* The float property can have one of the following values:
+
+        left -      The element floats to the left of its container
+        right -     The element floats to the right of its container
+        none -      The element does not float (will be displayed just where it occurs in the text). This is default
+        inherit -   The element inherits the float value of its parent */
+
+        img {
+          float: right;
+        }
+
+        /* The clear property can have one of the following values:
+
+        none -      The element is not pushed below left or right floated elements. This is default
+        left -      The element is pushed below left floated elements
+        right -     The element is pushed below right floated elements
+        both -      The element is pushed below both left and right floated elements
+        inherit   - The element inherits the clear value from its parent */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

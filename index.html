@@ -1,0 +1,386 @@
+<!-- 
+    
+( ! ) for html full layout 
+
+( link ) for css, favicon  
+
+( h1 )  header added completely 
+
+( a: )   added anchor tag 
+
+( . )   added with tag added CLASS
+
+( # )   added with tag added ID
+
+( . )   added without tag added CLASS in div
+
+( # )   added without tag added ID in div
+
+( > )   added b/w tags to create nested tags 
+
+( + )   added b/w tags to create non-nested tags 
+
+( {} )  added after tags to add text of that tag 
+
+( $ )   added serial with id , class and text  
+
+( * )   added with Inner tag to multiple how many types it appears
+
+( input )   added any html form element
+
+( ^ )   added an element Outter from  parent elements 
+
+-->
+
+<style>
+  p { list-style-position: ; ;}
+</style>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+
+    <script>
+      document.getElementById("demo").innerHTML = "Hello JavaScript!";
+    </script>
+
+    <style>
+
+        body {background-color: powderblue;}
+
+        table, th, td 
+        {
+            border: 1px solid black;
+
+        }
+
+        tr:nth-child(even) 
+        {
+          background-color: #D6EEEE;
+        }
+
+        tr:hover {background-color: #D6EEEE;}
+
+    </style>
+
+</head>
+<body>
+
+    <p style="color:red;">This is a red paragraph.</p>
+    
+    <h1>Heading 1</h1>
+    <h2>Heading 2</h2>
+    <h3>Heading 3</h3>
+    <h4>Heading 4</h4>
+    <h5>Heading 5</h5>
+    <h6>Heading 6</h6>
+
+    <!--<b> - Bold text
+        <strong> - Important text
+        <i> - Italic text
+        <em> - Emphasized text
+        <mark> - Marked text
+        <small> - Smaller text
+        <del> - Deleted text
+        <ins> - Inserted text
+        <sub> - Subscript text
+        <sup> - Superscript text-->
+
+    <b>This text is bold</b>
+
+    <strong>This text is important!</strong>
+
+    <i>This text is italic</i>
+
+    <em>This text is emphasized</em>
+
+    <p>Do not forget to buy <mark>milk</mark> today.</p>
+
+    <small>This is some smaller text.</small>
+
+    <p>My favorite color is <del>blue</del> red.</p>
+
+    <p>My favorite color is <ins>red</ins>.</p>
+
+    <p>This is <sub>subscripted</sub> text.</p>
+
+    <p>This is <sup>superscripted</sup> text.</p>
+
+    <p>Here is a quote from WWF's website:</p>
+    <blockquote cite="http://www.worldwildlife.org/who/index.html">
+    For 50 years, WWF has been protecting the future of nature.
+    The world's leading conservation organization
+    </blockquote>
+
+    <p>WWF's goal is to: <q>Build a future where people live in harmony with nature.</q></p>
+
+    <p>The <abbr title="World Health Organization">WHO</abbr> was founded in 1948.</p>
+
+    <address>
+        Written by John Doe.<br> 
+        Visit us at:<br>
+        Example.com<br>
+        Box 564, Disneyland<br>
+        USA
+    </address>
+
+    <p><cite>The Scream</cite> by Edvard Munch. Painted in 1893.</p>
+
+    <bdo dir="rtl">This text will be written from right to left</bdo>
+
+    <br>
+
+    <a href="https://www.w3schools.com/" target="_blank">Visit W3Schools!</a> 
+
+    <br>
+
+    <img src="img_girl.jpg" alt="Girl in a jacket" width="500" height="600">
+
+    <br>
+
+    <table>
+        <tr>
+          <th>Company</th>
+          <th>Contact</th>
+          <th>Country</th>
+        </tr>
+        <tr>
+          <td>Alfreds Futterkiste</td>
+          <td>Maria Anders</td>
+          <td>Germany</td>
+        </tr>
+        <tr>
+          <td>Centro comercial Moctezuma</td>
+          <td>Francisco Chang</td>
+          <td>Mexico</td>
+        </tr>
+      </table>
+
+      <table>
+        <tr>
+          <th colspan="2">Name</th>
+          <th>Age</th>
+        </tr>
+        <tr>
+          <td>Jill</td>
+          <td>Smith</td>
+          <td>43</td>
+        </tr>
+        <tr>
+          <td>Eve</td>
+          <td>Jackson</td>
+          <td>57</td>
+        </tr>
+      </table>
+
+      <table style="width:100%">
+        <tr>
+          <th>Name</th>
+          <td>Jill</td>
+        </tr>
+        <tr>
+          <th rowspan="2">Phone</th>
+          <td>555-1234</td>
+        </tr>
+        <tr>
+          <td>555-8745</td>
+        </tr>
+      </table>
+
+      <ol>
+        <li>Coffee</li>
+        <li>Tea</li>
+        <li>Milk</li>
+      </ol>
+
+      <ul>
+        <li>Coffee</li>
+        <li>Tea</li>
+        <li>Milk</li>
+      </ul>
+
+      <dl>
+        <dt>Coffee</dt>
+        <dd>- black hot drink</dd>
+        <dt>Milk</dt>
+        <dd>- white cold drink</dd>
+      </dl>
+
+
+      <!--
+      type="1"	The list items will be numbered with numbers (default)
+      type="A"	The list items will be numbered with uppercase letters
+      type="a"	The list items will be numbered with lowercase letters
+      type="I"	The list items will be numbered with uppercase roman numbers
+      type="i"	The list items will be numbered with lowercase roman numbers -->
+
+      <ol type="A">
+        <li>Coffee</li>
+        <li>Tea</li>
+        <li>Milk</li>
+      </ol>
+
+      <iframe src="demo_iframe.htm" height="200" width="300" title="Iframe Example"></iframe>
+
+      <br>
+
+      &nbsp
+      &lt
+      &gt	
+      &amp
+      &quot
+      &apos
+      &copy
+      &reg
+
+      <!--
+        checked	            Specifies that an input field should be pre-selected when the page loads (for type="checkbox" or type="radio")
+        disabled            Specifies that an input field should be disabled
+        max	                Specifies the maximum value for an input field
+        maxlength	          Specifies the maximum number of character for an input field
+        min	                Specifies the minimum value for an input field
+        pattern	            Specifies a regular expression to check the input value against
+        readonly	          Specifies that an input field is read only (cannot be changed)
+        required	          Specifies that an input field is required (must be filled out)
+        size	              Specifies the width (in characters) of an input field
+        step	              Specifies the legal number intervals for an input field
+        value	              Specifies the default value for an input field
+      -->
+
+      <form action="/action_page.php" target="_blank" autocomplete="on">
+        <fieldset>
+        <legend>Personalia:</legend>
+        <label for="fname">First name:</label><br>
+        <input type="text" id="fname" name="fname" value="John"><br>
+        <label for="lname">Last name:</label><br>
+        <input type="text" id="lname" name="lname" value="Doe"><br><br>
+
+        <p>Choose your favorite Web language:</p>
+        <input type="radio" id="html" name="fav_language" value="HTML">
+        <label for="html">HTML</label>
+        <input type="radio" id="javascript" name="fav_language" value="JavaScript">
+        <label for="javascript">JavaScript</label><br>
+
+
+        <p>The <strong>input type="checkbox"</strong> defines a checkbox:</p>
+        <input type="checkbox" id="vehicle1" name="vehicle1" value="Bike">
+        <label for="vehicle1"> I have a bike</label><br>
+        <input type="checkbox" id="vehicle2" name="vehicle2" value="Car">
+        <label for="vehicle2"> I have a car</label><br>
+        <input type="checkbox" id="vehicle3" name="vehicle3" value="Boat">
+        <label for="vehicle3"> I have a boat</label><br>
+
+        <label for="birthday">Birthday:</label>
+        <input type="date" id="birthday" name="birthday"><br>
+        <label for="favcolor">Select your favorite color:</label>
+        <input type="color" id="favcolor" name="favcolor"><br>
+
+        <label for="myfile">Select a file:</label>
+        <input type="file" id="myfile" name="myfile"><br><br>
+        <label for="email">Enter your email:</label>
+        <input type="email" id="email" name="email"><br>
+
+        <label for="quantity">Quantity (between 1 and 5):</label>
+        <input type="number" id="quantity" name="quantity" min="1" max="5"><br>
+        <label for="bdaymonth">Birthday (month and year):</label>
+        <input type="month" id="bdaymonth" name="bdaymonth"><br>
+        
+
+        <input type="submit" value="Submit">
+
+        </fieldset>
+      </form>
+
+
+
+      <label for="cars">Choose a car:</label>
+      <select id="cars" name="cars">
+        <option value="volvo">Volvo</option>
+        <option value="saab">Saab</option>
+        <option value="fiat">Fiat</option>
+        <option value="audi">Audi</option>
+      </select>
+
+      <br>
+
+
+      <form method="post">
+        <input list="browsers">
+        <datalist id="browsers">
+          <option value="Internet Explorer">
+          <option value="Firefox">
+          <option value="Chrome">
+          <option value="Opera">
+          <option value="Safari">
+        </datalist>
+        <input type="submit" value="Submit">
+      </form>
+
+      <textarea name="message" rows="10" cols="30">
+        The cat was playing in the garden.
+      </textarea>
+
+      <br>
+
+      <audio controls autoplay muted>
+        <source src="horse.ogg" type="audio/ogg">
+        <source src="horse.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+      </audio>
+
+      <br>
+
+      <video width="320" height="240" autoplay muted controls>
+        <source src="movie.mp4" type="video/mp4">
+        <source src="movie.ogg" type="video/ogg">
+        Your browser does not support the video tag.
+      </video>
+
+      <br>
+
+      <iframe width="420" height="315"
+      src="https://www.youtube.com/embed/tgbNymZ7vqY?autoplay=1&mute=1">
+      </iframe>
+ 
+      <button type="button" onclick="alert('Hello World!')">Click Me!</button>
+
+      <br><br><br>
+
+
+      <!-- <input type="button">
+      <input type="checkbox">
+      <input type="color">
+      <input type="date">
+      <input type="datetime-local">
+      <input type="email">
+      <input type="file">
+      <input type="hidden">
+      <input type="image">
+      <input type="month">
+      <input type="number">
+      <input type="password">
+      <input type="radio">
+      <input type="range">
+      <input type="reset">
+      <input type="search">
+      <input type="submit">
+      <input type="tel">
+      <input type="text">
+      <input type="time">
+      <input type="url">
+      <input type="week"> -->
+
+      selec
+
+
+
+    
+</body>
+</html>
