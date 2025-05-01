@@ -118,6 +118,10 @@ $rename
 - Use: Renames a field in the document.  
   db.posts.updateOne({ title: "Post Title 3" }, { $rename: { "category": "postCategory" } })
 
+$rename  
+- Use: Renames ALL field in the document.
+db.posts.updateMany({ "category": { $exists: true } }, { $rename: { "category": "postCategory" } });
+
 $set  
 - Use: Sets the value of a field.  
   db.posts.updateOne({ title: "Post Title 4" }, { $set: { tags: ["tech", "updates"] } })
@@ -126,6 +130,9 @@ $unset
 - Use: Removes a field from the document.  
   db.posts.updateOne({ title: "Post Title 5" }, { $unset: { date: "" } })
 
+- Use: Removes ALL field from the document.  
+  db.posts.updateMany({ "Date":{$exists:true} }, { $unset: { date: "" } }) 
+
 Array Operators
 
 $addToSet  
@@ -133,7 +140,7 @@ $addToSet
   db.posts.updateOne({ title: "Post Title 1" }, { $addToSet: { tags: "tech" } })
 
 $pop  
-- Use: Removes the first or last element from an array.  
+- Use: Removes the first or last element from an array.  1 for last element & -1 for first element
   db.posts.updateOne({ title: "Post Title 1" }, { $pop: { tags: 1 } })
 
 $pull  
@@ -175,11 +182,3 @@ db.listingsAndReviews.aggregate([{$group:{_id:"$property_type",properties:{$push
 
 db.movies.aggregate([{$search:{index:"default",text:{query:"star wars",path:"title"}}},{$project:{title:1,year:1}}])  
 - Use: Performs a full-text search for the query "star wars" in the title field, and projects title and year.
-
-
-
-
-
-
-
-
