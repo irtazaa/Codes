@@ -61,6 +61,7 @@ namespace Variables
             float gpa0 = 2.5F;       // 32-bit floating point
             double gpa1 = 3.5;       // 64-bit double-precision floating point
             decimal gpa2 = 4.5M;     // 128-bit precise decimal
+            
 
             bool isTall;             // 1 bit -> true/false
             isTall = true;
@@ -184,6 +185,194 @@ namespace Functions_Methods
 
     }
 }
+
+namespace Return
+{
+   
+   class TemperatureConverter
+        {
+            static double ConvertFahrenheitToCelsius(double temperatureF)
+            {
+                double temperatureC = (temperatureF - 32) * 5 / 9;
+                return temperatureC;
+            }
+            static void Main()
+            {
+                Console.Write(
+                "Enter your body temperature in Fahrenheit degrees: ");
+                double temperature = double.Parse(Console.ReadLine());
+                temperature = ConvertFahrenheitToCelsius(temperature);
+                Console.WriteLine(
+                "Your body temperature in Celsius degrees is {0}.",
+                temperature);
+                if (temperature >= 37)
+                {
+                    Console.WriteLine("You are ill!");
+                }
+
+                    Console.ReadKey();
+            }
+
+   }
+}
+
+namespace Switch
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("Do you enjoy C# ? (yes/no/maybe)");
+            string input = Console.ReadLine();
+            switch (input.ToLower())
+            {
+                case "yes":
+                case "maybe":
+                    Console.WriteLine("Great!");
+                    Console.ReadLine();
+                    break;
+                case "no":
+                    Console.WriteLine("Too bad!");
+                    Console.ReadLine();
+                    break;
+                default:
+                    Console.WriteLine("I'm sorry, I don't understand that!");
+                    Console.ReadLine();
+                    break;
+            }
+        }
+    }
+}
+
+namespace While
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+
+            int index = 1;
+            while (index <= 5)
+            {
+                Console.WriteLine(index);
+                index++;
+            }
+            Console.ReadLine();
+        }
+    }
+}
+
+namespace Do_while
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+           int  index = 1;
+            do
+            {
+                Console.WriteLine(index);
+                index++;
+            } while (index <= 5);
+            Console.ReadLine();
+        }
+    }
+}
+
+namespace For_each_loop
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            int[] numbers = { 2, 3, 5, 7, 11, 13, 17, 19 };
+            foreach (int i in numbers)
+            {
+                Console.Write(" " + i);
+            }
+            Console.WriteLine();
+            string[] towns = { "London", "Paris", "Milan", "New York" };
+            foreach (string town in towns)
+            {
+                Console.Write(" " + town);
+            }
+            Console.ReadLine();
+
+        }
+    }
+}
+
+
+
+namespace For_loop
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            for (int i = 0; i < 10; i++)
+            {
+                Console.WriteLine("Value of i: {0}", i);
+            }
+            Console.ReadLine();
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 namespace Float
@@ -697,83 +886,9 @@ namespace Ternary_Operator
 }
 
 
-namespace Do_while
-{
-    class Program
-    {
-        static void Main(string[] args)
-        {
-           int  index = 1;
-            do
-            {
-                Console.WriteLine(index);
-                index++;
-            } while (index <= 5);
-            Console.ReadLine();
-        }
-    }
-}
 
 
 
-namespace While
-{
-    class Program
-    {
-        static void Main(string[] args)
-        {
-
-            int index = 1;
-            while (index <= 5)
-            {
-                Console.WriteLine(index);
-                index++;
-            }
-            Console.ReadLine();
-        }
-    }
-}
-
-
-namespace For_each_loop
-{
-    class Program
-    {
-        static void Main(string[] args)
-        {
-            int[] numbers = { 2, 3, 5, 7, 11, 13, 17, 19 };
-            foreach (int i in numbers)
-            {
-                Console.Write(" " + i);
-            }
-            Console.WriteLine();
-            string[] towns = { "London", "Paris", "Milan", "New York" };
-            foreach (string town in towns)
-            {
-                Console.Write(" " + town);
-            }
-            Console.ReadLine();
-
-        }
-    }
-}
-
-
-
-namespace For_loop
-{
-    class Program
-    {
-        static void Main(string[] args)
-        {
-            for (int i = 0; i < 10; i++)
-            {
-                Console.WriteLine("Value of i: {0}", i);
-            }
-            Console.ReadLine();
-        }
-    }
-}
 
 
 
@@ -799,34 +914,6 @@ namespace Logical_Operators
     }
 }
 
-
-namespace Switch
-{
-    class Program
-    {
-        static void Main(string[] args)
-        {
-            Console.WriteLine("Do you enjoy C# ? (yes/no/maybe)");
-            string input = Console.ReadLine();
-            switch (input.ToLower())
-            {
-                case "yes":
-                case "maybe":
-                    Console.WriteLine("Great!");
-                    Console.ReadLine();
-                    break;
-                case "no":
-                    Console.WriteLine("Too bad!");
-                    Console.ReadLine();
-                    break;
-                default:
-                    Console.WriteLine("I'm sorry, I don't understand that!");
-                    Console.ReadLine();
-                    break;
-            }
-        }
-    }
-}
 
 
 
@@ -883,35 +970,6 @@ namespace Structures
 
 
 
-namespace Return
-{
-   
-   class TemperatureConverter
-        {
-            static double ConvertFahrenheitToCelsius(double temperatureF)
-            {
-                double temperatureC = (temperatureF - 32) * 5 / 9;
-                return temperatureC;
-            }
-            static void Main()
-            {
-                Console.Write(
-                "Enter your body temperature in Fahrenheit degrees: ");
-                double temperature = double.Parse(Console.ReadLine());
-                temperature = ConvertFahrenheitToCelsius(temperature);
-                Console.WriteLine(
-                "Your body temperature in Celsius degrees is {0}.",
-                temperature);
-                if (temperature >= 37)
-                {
-                    Console.WriteLine("You are ill!");
-                }
-
-                    Console.ReadKey();
-            }
-
-   }
-}
 
 
 
