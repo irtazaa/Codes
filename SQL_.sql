@@ -305,3 +305,7 @@ SELECT  product_id, product_name, price,
         ELSE 'Unknown'
     END AS price_category
 FROM products;
+
+SELECT ABS(IFNULL(SUM(CASE WHEN party.level3 IN (34, 50, 51, 52) AND party.cityarea = $company_id THEN credit - debit END), 0)) AS sale,
+ABS(IFNULL(SUM(CASE WHEN party.level3 IN (54, 55, 56, 57, 58, 59, 60, 61, 62, 114, 115, 116) AND party.cityarea = $company_id THEN credit - debit END), 0)) AS net
+FROM pledger INNER JOIN party ON pledger.pid = party.pid  WHERE date BETWEEN '".$from ."' AND '".$to."'";

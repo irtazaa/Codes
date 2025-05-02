@@ -1,0 +1,324 @@
+C#
+
+Header files:
+
+C++ uses #include <iostream>
+    using namespace std;
+
+C# uses using System;
+
+Main function syntax:
+
+C++ uses int main()
+
+C# uses static void Main(string[] args)
+
+Input method:
+
+C++ uses cin >> variable;
+
+C# uses int age = int.Parse(Console.ReadLine());
+
+Output method:
+
+C++ uses cout << "text";
+
+C# uses Console.WriteLine("text");
+
+/* Basic Syntax */
+
+public class Main { /* Basic Syntax */
+  public static void Main(string[] args) {
+    Console.WriteLine("Hello World"); // Print with new line 
+    Console.Write("Hello World"); // Print without new line 
+  }
+}
+
+/* Variables are declared with datatypes */
+
+int myNum = 5;               // Integer (whole number)
+float myFloatNum = 5.99f;    // Floating point number
+char myLetter = 'D';         // Character
+bool myBool = true;          // Boolean
+string myText = "Hello";     // String
+
+/* Nullable */
+
+int? num1 = null;
+int? num2 = 45;
+
+Console.WriteLine(num1+num2);
+Console.ReadLine();
+
+/* Casting */
+
+// Convert userScore to float to make sure that the division is accurate 
+float percentage = (float) userScore / maxScore * 100.0f;
+
+/* Math */
+
+Math.Max(5, 10);
+Math.Min(5, 10);
+
+Math.Abs(-4.7);
+Math.Sqrt(64);
+GetPow(5,6)
+
+/* Strings */
+
+string txt = "Hello World";
+Console.WriteLine(txt.ToUpper());           // Outputs "HELLO WORLD"
+Console.WriteLine(txt.ToLower());          // Outputs "hello world"
+Console.WriteLine(txt.IndexOf("World"));  // 6
+Console.WriteLine(txt.Length);           // 11
+Console.WriteLine(txt.Substring(2));    // llo World
+Console.WriteLine(txt + " " + txt);// " " space b/w "" create space
+\n	New Line	
+
+/* Array */
+
+string[] cars = {"Volvo", "BMW", "Ford", "Mazda"};
+
+Console.WriteLine(cars[0]);
+
+foreach (string i in cars) { // Foreach Loop
+  Console.WriteLine(i);
+}
+
+
+
+/* Ternary Operator */
+
+string result = (time < 18) ? "Good day." : "Good evening."; 
+
+/* Read Input */
+
+using System;
+
+class MyClass {
+  public static void Main(string[] args) {
+    Console.WriteLine("Enter username");
+
+    string userName = Console.ReadLine();
+    Console.WriteLine("Username is: " + userName);
+  }
+}
+
+public class Main {
+  public static void Main(string[] args) {
+    { 
+      int x = 100;
+      Console.WriteLine(x);
+    } 
+  }
+}
+
+/* Classes */
+
+public class Main {
+ 
+  static void myStaticMethod() {
+    Console.WriteLine("Static methods can be called without creating objects");
+  }
+
+  public void myPublicMethod() {
+    Console.WriteLine("Public methods must be called by creating objects");
+  }
+
+  public static void Main(string[] args) {
+
+    myStaticMethod(); // Call the static method
+
+    Main myObj = new Main(); // Create an object of Main
+    myObj.myPublicMethod(); // Call the public method on the object
+  }
+} // Note static with variable produce same result  
+
+/* Abstract method */
+
+abstract class Animal {
+    public abstract void makeSound(); // abstract method
+
+    public void eat() {
+        Console.WriteLine("Eating...");
+    }
+}
+
+class Dog : Animal {
+    public override void makeSound() {
+        Console.WriteLine("Bark");
+    }
+}
+
+public class Main {
+    public static void Main(string[] args) {
+        // Animal a = new Animal(); ❌ Not allowed
+        Dog d = new Dog();       // ✅ OK
+        d.makeSound();
+        d.eat();
+    }
+}
+
+/* Encapsulation */
+
+public class Person {
+    private string name;
+    
+    public string Name {
+        get { return name; }
+        set { name = value; }
+    }
+}
+
+public class Main {
+  public static void Main(string[] args) {
+    Person myObj = new Person();
+    myObj.Name = "John"; // Set the value of the name variable to "John"
+    Console.WriteLine(myObj.Name);
+  }
+}
+
+/* Inheritance */
+
+class Vehicle {
+  protected string brand = "Ford";      
+  public void honk() {                   
+    Console.WriteLine("Tuut, tuut!");
+  }
+}
+
+class Car : Vehicle {
+  private string modelName = "Mustang";  
+  public static void Main(string[] args) {
+
+    Car myCar = new Car();
+    myCar.honk();
+
+    Console.WriteLine(myCar.brand + " " + myCar.modelName);
+  }
+}
+
+/* Polymorphism */
+
+class Animal {
+    public virtual void makeSound() {
+        Console.WriteLine("Animal makes a sound");
+    }
+}
+
+class Dog : Animal {
+    public override void makeSound() {
+        Console.WriteLine("Dog barks");
+    }
+}
+
+public class Main {
+    public static void Main(string[] args) {
+        Animal a = new Dog();     // Polymorphic reference
+        a.makeSound();            // Output: Dog barks (runtime decision)
+    }
+}
+
+/* Interfaces */
+
+// Interface
+interface IAnimal {
+  void animalSound(); // interface method (does not have a body)
+  void sleep(); // interface method (does not have a body)
+}
+
+// Pig "implements" the IAnimal interface
+class Pig : IAnimal {
+  public void animalSound() {
+    // The body of animalSound() is provided here
+    Console.WriteLine("The pig says: wee wee");
+  }
+  public void sleep() {
+    // The body of sleep() is provided here
+    Console.WriteLine("Zzz");
+  }
+}
+
+class Main {
+  public static void Main(string[] args) {
+    Pig myPig = new Pig();  // Create a Pig object
+    myPig.animalSound();
+    myPig.sleep();
+  }
+}
+
+/* Multiple Interface */
+
+interface IFirstInterface 
+{
+  void myMethod(); // interface method
+}
+
+interface ISecondInterface 
+{
+  void myOtherMethod(); // interface method
+}
+
+// Implement multiple interfaces
+class DemoClass : IFirstInterface, ISecondInterface 
+{
+  public void myMethod() 
+  {
+    Console.WriteLine("Some text..");
+  }
+  public void myOtherMethod() 
+  {
+    Console.WriteLine("Some other text...");
+  }
+}
+
+class Program 
+{
+  static void Main(string[] args)
+  {
+    DemoClass myObj = new DemoClass();
+    myObj.myMethod();
+    myObj.myOtherMethod();
+  }
+}
+
+/* Enum */
+
+enum Day {
+    MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY
+}
+
+public class Main {
+    public static void Main(string[] args) {
+        Day today = Day.MONDAY;
+
+        // Use switch to check enum value
+        switch (today) {
+            case Day.MONDAY:
+                Console.WriteLine("Start of the work week!");
+                break;
+            case Day.FRIDAY:
+                Console.WriteLine("Almost weekend!");
+                break;
+            case Day.SUNDAY:
+                Console.WriteLine("Rest day!");
+                break;
+            default:
+                Console.WriteLine("Just another day.");
+        }
+    }
+}
+
+/* Exception */
+
+try
+{
+  int[] myNumbers = {1, 2, 3};
+  Console.WriteLine(myNumbers[10]);
+}
+catch (Exception e)
+{
+  Console.WriteLine(e.Message);
+}
+
+/*  */

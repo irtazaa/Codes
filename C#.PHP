@@ -1,6 +1,5 @@
 C#
 
-
 Header files:
 
 C++ uses #include <iostream>
@@ -46,9 +45,7 @@ namespace Variables
             Console.WriteLine(x);
             Console.WriteLine(b);
             Console.WriteLine(grade);
-        
-
-
+    
             string name = "Mike";    // String's are objects not primitives
             char testGrade = 'A';    // single 16-bit Unicode character.
 
@@ -62,7 +59,6 @@ namespace Variables
             double gpa1 = 3.5;       // 64-bit double-precision floating point
             decimal gpa2 = 4.5M;     // 128-bit precise decimal
             
-
             bool isTall;             // 1 bit -> true/false
             isTall = true;
 
@@ -71,7 +67,6 @@ namespace Variables
             Console.WriteLine("Your name is " + name);
             Console.WriteLine($"Your name is {name}");  // Second Method
             Console.ReadLine();
-
         }
     }
 }
@@ -82,9 +77,7 @@ namespace Strings
     {
         static void Main(string[] args)
         {
-
             string greeting = "Hello";
-        
             Console.WriteLine(greeting.Length);
             Console.WriteLine(greeting[0]);
             Console.WriteLine(greeting.IndexOf("llo"));
@@ -92,7 +85,6 @@ namespace Strings
             Console.WriteLine(greeting.Substring(2));
             Console.WriteLine(greeting.Substring(1));
             Console.ReadLine();
-
         }
     }
 }
