@@ -42,6 +42,19 @@ char myLetter = 'D';         // Character
 bool myBool = true;          // Boolean
 string myText = "Hello";     // String
 
+
+/* Var VS dynamic */
+
+var age = 19;
+Console.WriteLine(age.GetType());
+
+dynamic a = 10;
+Console.WriteLine(a.GetType());
+
+a = "ali";
+Console.WriteLine(a.GetType());
+Console.ReadKey();
+
 /* Nullable */
 
 int? num1 = null;
@@ -50,10 +63,18 @@ int? num2 = 45;
 Console.WriteLine(num1+num2);
 Console.ReadLine();
 
-/* Casting */
+/* Casting & Converting */
 
-// Convert userScore to float to make sure that the division is accurate 
-float percentage = (float) userScore / maxScore * 100.0f;
+Console.WriteLine((int)3.14);
+Console.WriteLine((double)3);
+
+int intFromString = Convert.ToInt32("50");
+double doubleFromString = Convert.ToDouble("50.99");
+
+Console.WriteLine(100 + intFromString);
+Console.WriteLine(100 + doubleFromString);
+
+Console.ReadKey();
 
 /* Math */
 
@@ -74,6 +95,18 @@ Console.WriteLine(txt.Length);           // 11
 Console.WriteLine(txt.Substring(2));    // llo World
 Console.WriteLine(txt + " " + txt);// " " space b/w "" create space
 \n	New Line	
+
+
+/* Date & Time */
+
+DateTime ow = DateTime.Now;
+Console.WriteLine(ow.ToString());
+Console.WriteLine(ow.AddDays(-3).ToString());
+Console.WriteLine(ow.ToShortTimeString());
+Console.WriteLine(ow.ToShortDateString());
+Console.WriteLine(ow.ToLongDateString());
+Console.WriteLine(ow.AddDays(3).ToLongDateString());
+Console.ReadKey();  
 
 /* Array */
 
