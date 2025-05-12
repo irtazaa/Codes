@@ -132,6 +132,46 @@ $unset
 - Use: Removes ALL field from the document.  
   db.posts.updateMany({ "Date":{$exists:true} }, { $unset: { date: "" } }) 
 
+$type
+- Use: used to match documents where the field is of a specified BSON data type.
+  db.posts.find({ likes: { $type: "int" } })
+
+Cursor Method
+
+count()
+- Use: Returns the number of documents that match the query.
+db.posts.count({ category: "Event" })
+
+sort()
+- Use: Sorts the documents returned by a query in ascending (1) or descending (-1) order.
+db.posts.find().sort({ likes: -1 })
+
+limit()
+- Use: Limits the number of documents returned by the query.
+db.posts.find().limit(3)
+
+skip()
+- Use: Skips the specified number of documents and returns the rest. Often used with limit for pagination.
+db.posts.find().skip(2).limit(3)
+
+$sum
+- Use: Calculates the total sum of a numerical field, typically used in the aggregation framework.
+db.posts.aggregate([
+  { $group: { _id: "$category", totalLikes: { $sum: "$likes" } } }
+])
+
+as
+Use: Assigns an alias name to a variable within certain aggregation stages like $lookup, $map, or $filter.
+db.orders.aggregate([{
+  $lookup: {
+    from: "products",
+    localField: "productId",
+    foreignField: "_id",
+    as: "productDetails"
+  }
+}])
+
+
 Array Operators
 
 $addToSet  
@@ -150,6 +190,14 @@ $push
 - Use: Adds an element to an array.  
   db.posts.updateOne({ title: "Post Title 1" }, { $push: { tags: "update" } })
 
+$size
+- Use: Matches documents where the array field has the specified number of elements.
+db.posts.find({ tags: { $size: 2 } })
+
+$all
+- Use: Matches documents where the array field contains all the specified elements, regardless of order.
+db.posts.find({ tags: { $all: ["news", "events"] } })
+
 Aggregation Examples
 
 db.listingsAndReviews.aggregate([ { $group : { _id : "$property_type" } } ])  
@@ -161,19 +209,74 @@ db.movies.aggregate([ { $limit: 1 } ])
 db.restaurants.aggregate([{$project:{name:1,cuisine:1,address:1}},{$limit:5}])  
 - Use: Projects only the name, cuisine, and address fields and limits the result to 5 documents.
 
-db.listingsAndReviews.aggregate([{$sort:{"accommodates":-1}},{$project:{name:1,accommodates:1}},{$limit:5}])  
+db.listingsAndReviews.aggregate([ 
+  { 
+    $sort: { "accommodates": -1 } 
+  },
+  {
+    $project: {
+      "name": 1,
+      "accommodates": 1
+    }
+  },
+  {
+    $limit: 5
+  }
+])
 - Use: Sorts documents by the accommodates field in descending order, projects the name and accommodates fields, and limits the result to 5 documents.
 
-db.listingsAndReviews.aggregate([{$match:{property_type:"House"}},{$limit:2},{$project:{name:1,bedrooms:1,price:1}}])  
+db.listingsAndReviews.aggregate([ 
+  { $match : { property_type : "House" } },
+  { $limit: 2 },
+  { $project: {
+    "name": 1,
+    "bedrooms": 1,
+    "price": 1
+  }}
+])
 - Use: Filters documents by property_type: "House", limits the result to 2, and projects name, bedrooms, and price.
 
-db.restaurants.aggregate([{$addFields:{avgGrade:{$avg:"$grades.score"}}},{$project:{name:1,avgGrade:1}},{$limit:5}])  
+db.restaurants.aggregate([
+  {
+    $addFields: {
+      avgGrade: { $avg: "$grades.score" }
+    }
+  },
+  {
+    $project: {
+      "name": 1,
+      "avgGrade": 1
+    }
+  },
+  {
+    $limit: 5
+  }
+])
 - Use: Adds a field avgGrade calculating the average of the grades.score array, projects name and avgGrade, and limits the result to 5.
 
-db.restaurants.aggregate([{$match:{cuisine:"Chinese"}},{$count:"totalChinese"}])  
+db.restaurants.aggregate([
+  {
+    $match: { "cuisine": "Chinese" }
+  },
+  {
+    $count: "totalChinese"
+  }
+]) 
 - Use: Matches documents with cuisine: "Chinese" and counts the total number of such documents.
 
-db.comments.aggregate([{$lookup:{from:"movies",localField:"movie_id",foreignField:"_id",as:"movie_details"}},{$limit:1}])  
+db.comments.aggregate([
+  {
+    $lookup: {
+      from: "movies",
+      localField: "movie_id",
+      foreignField: "_id",
+      as: "movie_details",
+    },
+  },
+  {
+    $limit: 1
+  }
+])
 - Use: Performs a $lookup to join the comments collection with the movies collection and limits the result to 1 document.
 
 db.listingsAndReviews.aggregate([{$group:{_id:"$property_type",properties:{$push:{name:"$name",accommodates:"$accommodates",price:"$price"}}}},{$out:"properties_by_type"}])  
